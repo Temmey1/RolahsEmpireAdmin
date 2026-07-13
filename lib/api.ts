@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-const BASE = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api';
+const BASE = process.env.NEXT_PUBLIC_API_URL || 'https://rolahsempirebackend.onrender.com/api';
 
 export const api = axios.create({ baseURL: BASE });
 
@@ -24,7 +24,8 @@ api.interceptors.response.use(
 );
 
 export const authApi = {
-  login: (email: string, password: string) => api.post('/auth/login', { email, password }).then(r => r.data),
+  login: (email: string, password: string) =>
+    api.post('/auth/login', { email, password }).then(r => r.data),
   me: () => api.get('/auth/me').then(r => r.data),
 };
 
@@ -36,7 +37,8 @@ export const productsApi = {
 };
 
 export const ordersApi = {
-  getAll: (status?: string) => api.get('/orders', { params: status ? { status } : {} }).then(r => r.data),
+  getAll: (status?: string) =>
+    api.get('/orders', { params: status ? { status } : {} }).then(r => r.data),
   getOne: (id: string) => api.get(`/orders/${id}`).then(r => r.data),
   update: (id: string, data: any) => api.put(`/orders/${id}`, data).then(r => r.data),
   stats: () => api.get('/orders/stats').then(r => r.data),
@@ -52,8 +54,14 @@ export const locationsApi = {
 export const settingsApi = {
   getAll: () => api.get('/settings').then(r => r.data),
   update: (fd: FormData) => api.put('/settings', fd).then(r => r.data),
-  removeHeroImage: (url: string) => api.delete(`/settings/hero-image?url=${encodeURIComponent(url)}`).then(r => r.data),
+  removeHeroImage: (url: string) =>
+    api.delete(`/settings/hero-image?url=${encodeURIComponent(url)}`).then(r => r.data),
 };
 
-export const formatPrice = (n: number) => '₦' + Number(n || 0).toLocaleString('en-NG', { minimumFractionDigits: 0 });
-export const formatDate = (iso: string) => new Date(iso).toLocaleString('en-NG', { dateStyle: 'medium', timeStyle: 'short' });
+export function formatPrice(n: number) {
+  return '₦' + Number(n || 0).toLocaleString('en-NG', { minimumFractionDigits: 0 });
+}
+
+export function formatDate(iso: string) {
+  return new Date(iso).toLocaleString('en-NG', { dateStyle: 'medium', timeStyle: 'short' });
+}
