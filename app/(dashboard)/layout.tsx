@@ -21,9 +21,12 @@ function SidebarContent({ pathname, user, theme, onTheme, onLogout, onClose }: {
   return (
     <div className="flex flex-col h-full">
       <div className="px-5 py-6 flex items-center justify-between" style={{ borderBottom: '1px solid var(--border)' }}>
-        <div>
-          <div className="font-bebas text-lg tracking-[0.12em] text-gold">ROLAHS</div>
-          <div className="text-[0.5rem] tracking-[0.3em] text-theme-3 uppercase">Empire Admin</div>
+        <div className="flex items-center gap-2.5">
+          <img src="/logo.png" alt="ROLAHS EMPIRE" className="w-8 h-8 rounded-md object-cover flex-shrink-0" />
+          <div>
+            <div className="font-bebas text-lg tracking-[0.12em] text-gold">ROLAHS</div>
+            <div className="text-[0.5rem] tracking-[0.3em] text-theme-3 uppercase">Empire Admin</div>
+          </div>
         </div>
         {onClose && <button onClick={onClose} className="text-theme-3 lg:hidden"><X size={18} /></button>}
       </div>

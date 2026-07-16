@@ -1,9 +1,9 @@
 'use client';
 import { useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { Eye, ShoppingBag } from 'lucide-react';
+import { Eye, ShoppingBag, ExternalLink } from 'lucide-react';
 import toast from 'react-hot-toast';
-import { ordersApi, formatPrice, formatDate } from '@/lib/api';
+import { ordersApi, formatPrice, formatDate, publicOrderUrl } from '@/lib/api';
 import { Order } from '@/types';
 import OrderDetailModal from '@/components/orders/OrderDetailModal';
 
@@ -78,6 +78,13 @@ export default function OrdersPage() {
                     {STATUS_OPTS.map(s => <option key={s} value={s}>{s[0] + s.slice(1).toLowerCase()}</option>)}
                   </select>
                   <span className={`text-[0.65rem] font-semibold px-2 py-1 rounded-full ${STATUS_COLOR[order.status]}`}>{order.status}</span>
+                  {order.publicToken && (
+                    <a href={publicOrderUrl(order.publicToken)} target="_blank" rel="noreferrer"
+                      className="flex items-center gap-1 text-xs border border-[var(--border)] px-2.5 py-1.5 rounded-lg text-[var(--text2)] hover:border-[var(--gold)] hover:text-[var(--gold)] transition-all"
+                      title="Open public order page">
+                      <ExternalLink size={13} />
+                    </a>
+                  )}
                   <button onClick={() => setDetailOrder(order)} className="flex items-center gap-1 text-xs border border-[var(--border)] px-3 py-1.5 rounded-lg text-[var(--text2)] hover:border-[var(--gold)] hover:text-[var(--gold)] transition-all">
                     <Eye size={13} /> View
                   </button>

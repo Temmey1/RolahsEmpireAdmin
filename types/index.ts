@@ -37,6 +37,7 @@ export interface Location {
 export interface Order {
   id: string;
   orderNumber: string;
+  publicToken?: string;
   customerName: string;
   customerPhone: string;
   customerEmail?: string;
@@ -55,12 +56,22 @@ export interface Order {
 
 export interface OrderItem {
   id: string;
+  productId?: string;
   name: string;
   price: number;
   qty: number;
   size?: string;
   color?: string;
   image?: string;
+}
+
+export interface OrderEditLog {
+  id: string;
+  orderId: string;
+  editorType: 'CUSTOMER' | 'ADMIN';
+  editedBy: string;
+  changes: string[];
+  createdAt: string;
 }
 
 export interface Settings {

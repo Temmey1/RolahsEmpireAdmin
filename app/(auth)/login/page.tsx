@@ -45,6 +45,7 @@ export default function LoginPage() {
       >
         {/* Logo */}
         <div className="text-center mb-10">
+          <img src="/logo.png" alt="ROLAHS EMPIRE" className="w-14 h-14 rounded-lg object-cover mx-auto mb-3" />
           <div className="font-bebas text-3xl tracking-[0.12em] text-[var(--gold)]">ROLAHS</div>
           <div className="text-[0.55rem] tracking-[0.35em] text-[var(--text3)] uppercase">EMPIRE ADMIN</div>
         </div>

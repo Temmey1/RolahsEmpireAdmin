@@ -42,7 +42,13 @@ export const ordersApi = {
   getOne: (id: string) => api.get(`/orders/${id}`).then(r => r.data),
   update: (id: string, data: any) => api.put(`/orders/${id}`, data).then(r => r.data),
   stats: () => api.get('/orders/stats').then(r => r.data),
+  getLogs: (id: string) => api.get(`/orders/${id}/logs`).then(r => r.data),
 };
+
+export const STOREFRONT_URL = process.env.NEXT_PUBLIC_STOREFRONT_URL || 'https://rolahs-empire-storefront.vercel.app';
+export function publicOrderUrl(publicToken?: string) {
+  return publicToken ? `${STOREFRONT_URL}/order/${publicToken}` : '';
+}
 
 export const locationsApi = {
   getAll: () => api.get('/locations/admin').then(r => r.data),
